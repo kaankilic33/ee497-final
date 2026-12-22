@@ -1,6 +1,6 @@
 # EE 497 Final Çalışma Sitesi
 
-EE 497 Embedded Systems finaline sıfırdan hazırlanmak için etkileşimli, Türkçe bir çalışma sitesi. Notları hiç okumamış biri de baştan başlayabilir.
+EE 497 finaline sıfırdan hazırlanmak için etkileşimli, Türkçe bir çalışma sitesi. Notları hiç okumamış biri de baştan başlayabilir.
 
 ### [Siteyi aç: kaankilic33.github.io/ee497-final](https://kaankilic33.github.io/ee497-final/)
 
