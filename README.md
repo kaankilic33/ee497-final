@@ -1,33 +1,68 @@
 # EE 497 Final Çalışma Sitesi
 
-EE 497 Embedded Systems final sınavı için hazırlanmış, etkileşimli Türkçe çalışma sitesi. Kurulum gerektirmez: `index.html` dosyasına çift tıklaman yeterli.
+EE 497 Embedded Systems finaline sıfırdan hazırlanmak için etkileşimli, Türkçe bir çalışma sitesi. Notları hiç okumamış biri de baştan başlayabilir.
+
+### [Siteyi aç: kaankilic33.github.io/ee497-final](https://kaankilic33.github.io/ee497-final/)
+
+Üyelik ya da kurulum yok. Telefonda, tablette ve bilgisayarda çalışır.
+
+![Ana sayfa](assets/readme/anasayfa.webp)
+
+## Nereden başlamalı?
+
+- **Konuları hiç bilmiyorsan:** [Ders 4: C'ye giriş](https://kaankilic33.github.io/ee497-final/#/ders/4) ile başla ve sırayla git.
+- **Vaktin azsa:** önce [Soru nereden gelir?](https://kaankilic33.github.io/ee497-final/#/tahmin) sayfasına bak, sonra oradaki sorulara geç.
+- **Çalıştıysan:** [deneme sınavı](https://kaankilic33.github.io/ee497-final/#/deneme) çöz.
+- **Sınavda yanında bir özet olsun istersen:** [Açık kitap](https://kaankilic33.github.io/ee497-final/#/kitap) sayfasını kullan.
 
 ## İçinde ne var?
 
-| Sayfa | İçerik |
+| Bölüm | İçerik |
 |---|---|
-| Dersler | C'ye girişten (Ders 4) fonksiyonel güvenliğe (Ders 14) sıfırdan anlatım: 4–12 ve 14. Boşluklar dolu ve sebepli, her durakta küçük bir etkinlik, ders sonunda kolaydan zora toplam 208 alıştırma |
-| Projeler | Derste paylaşılan MPLAB projelerinden 14 laboratuvar: kodu satır satır çalıştır, ne olduğunu gör |
-| Sorular | 49 hikâyeli sınav sorusu. Kod sorularında adım adım, sebebini anlatan yardım var |
-| Soru nereden gelir? | Duyuruya ve notlara göre ders ders tahmin |
-| Deneme | 100 puanlık, süreli beş deneme sınavı |
-| Açık kitap | “Belirti → sebep → çözüm” tablosu, C kalıpları, sözlük, slayt ve proje uyuşmazlıkları |
+| **Dersler** | Ders 4–12 ve 14. Boşluklar dolu ve sebebiyle gelir, alt konulardan sonra küçük etkinlikler var. Ders sonlarında kolaydan zora toplam 208 alıştırma |
+| **Projeler** | Derste paylaşılan MPLAB projelerinden 14 laboratuvar: kodu adım adım çalıştırıp ne olduğunu görürsün |
+| **Sorular** | 49 hikâyeli sınav sorusu, Türkçe ya da İngilizce. C yazma sorularında her satırın sebebini anlatan adım adım yardım |
+| **Deneme** | 100 puanlık, süreli beş deneme sınavı |
+| **Açık kitap** | “Belirti → sebep → çözüm” tablosu, C kalıpları, sözlük, slayt ve proje uyuşmazlıkları |
 
-Duyuruya göre AUTOSAR, model-based design, ASW–BSW integration ve Simulink'e giriş konularından kod sorusu gelmiyor; sitede bu konular yalnızca sözel sorulur. Ders 2 ve 3 ayrı ders olarak değil, sorular içinde yer alır.
+| Konu anlatımı | Sınav sorusu ve yardım |
+|---|---|
+| ![Pointer dersi](assets/readme/ders.webp) | ![Hikâyeli sınav sorusu](assets/readme/soru.webp) |
 
-Sorular tahmindir; gerçek sınavdan alınmamıştır. İlerleme yalnızca kendi tarayıcında (localStorage) saklanır, hiçbir yere gönderilmez.
+## Konular
 
-## GitHub Pages’te yayınlama
+| Ders | Konu | Kod sorusu |
+|---|---|---|
+| 4 | C'ye giriş | Çıkabilir |
+| 5 | Diziler, pointer'lar, struct ve union | Çıkabilir |
+| 6 | GPIO, ADC, timer, interrupt, watchdog | Çıkabilir |
+| 7 | I2C, SPI, UART ve CAN | Çıkabilir |
+| 8 | AUTOSAR'a giriş | Yok, sözel |
+| 9 | RTOS ve FreeRTOS | Çıkabilir |
+| 10 | Kontrol ve PID; sonunda Simulink'e giriş | PID'den çıkabilir, Simulink'ten yok |
+| 11 | Model-based design | Yok, sözel |
+| 12 | ASW–BSW integration | Yok, sözel |
+| 14 | Fonksiyonel güvenlik | Çıkabilir |
 
-1. GitHub’da yeni bir depo aç.
-2. Bu klasörün **içindeki** her şeyi deponun ana dizinine yükle (`index.html` en üstte olmalı).
-3. Depoda **Settings → Pages** bölümünü aç.
-4. **Source: Deploy from a branch**, **Branch: main**, klasör: **/ (root)** seç ve kaydet.
-5. Birkaç dakika sonra adres aynı sayfada görünür: `https://KULLANICI-ADIN.github.io/DEPO-ADI/`
+“Kod sorusu” sütunu dersin sınav duyurusuna göredir. Ders 2 ve 3 ayrı ders olarak değil, soruların içinde yer alır.
 
-Derleme adımı ya da bağımlılık yoktur.
+## Bilmen gerekenler
 
-## Dosya yapısı
+- Bu bir öğrenci çalışmasıdır, resmi ders materyali değildir.
+- Sorular ve tahminler gerçek sınavdan alınmadı. Az olası görünen konuları da tamamen atlama.
+- C kodları bir derleyicide çalıştırılmadı; sınav kâğıdına yazılacak kalıplar olarak hazırlandı.
+- Puanın ve ilerlemen yalnızca kendi tarayıcında saklanır, hiçbir yere gönderilmez. Cihazlar arasında taşınmaz.
+
+Hata bulursan [Issues](https://github.com/kaankilic33/ee497-final/issues) bölümüne yazabilirsin.
+
+## İnternetsiz kullanmak
+
+**Code → Download ZIP** ile indir, zip'i ayıkla ve `index.html` dosyasına çift tıkla.
+
+<details>
+<summary>Dosya yapısı</summary>
+
+Düz HTML, CSS ve JavaScript; derleme adımı ya da bağımlılık yok.
 
 ```
 index.html
@@ -44,8 +79,8 @@ js/app.js           sayfalar ve yönlendirme
 assets/slides/      ders notlarından kırpılmış görseller
 ```
 
-## Not
+</details>
 
-C kodları bir derleyicide çalıştırılmadı; sınav kâğıdına yazılacak kalıplar olarak hazırlandı.
+## Haklar
 
-`assets/slides/` içindeki görseller EE 497 ders notlarından alınmıştır ve hakları sahiplerine aittir. Siteyi herkese açık yayınlamadan önce dersin hocasından izin al.
+`assets/slides/` içindeki görseller ve proje laboratuvarlarındaki kodlar EE 497 ders materyallerinden alınmıştır, hakları sahiplerine aittir.
