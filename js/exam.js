@@ -125,7 +125,7 @@ bool frame_valid(uint16_t frame) {
 
   // little endian bytes
 
-}`,checks:[['Gerilimi factor’e bölüyor',/volt\/0?\.1f?|volt\*10/],['Akımı factor’e bölüyor',/amp\/0?\.1f?|amp\*10/],['Akım işaretli tipte ([[int16_t]])',/int16_t(?=\w*=|\))/],['Bayt 0 düşük bayt',c=>/d\[0\]=/.test(c)&&!/d\[0\]=[^;]*>>8/.test(c)],['Bayt 1 yüksek bayt ([[>> 8]])',/d\[1\]=[^;]*>>8/],['Bayt 2 düşük bayt',c=>/d\[2\]=/.test(c)&&!/d\[2\]=[^;]*>>8/.test(c)],['Bayt 3 yüksek bayt',/d\[3\]=[^;]*>>8/]],sol:`void encode_battery(float volt, float amp, uint8_t d[8]) {
+}`,checks:[['Gerilimi factor’e bölüyor',/volt\/0?\.1f?|volt\*10/],['Akımı factor’e bölüyor',/amp\/0?\.1f?|amp\*10/],['Akım işaretli tipte ([[int16_t]])',/(^|[^u])int16_t(?=\w*=|\))/],['Bayt 0 düşük bayt',c=>/d\[0\]=/.test(c)&&!/d\[0\]=[^;]*>>8/.test(c)],['Bayt 1 yüksek bayt ([[>> 8]])',/d\[1\]=[^;]*>>8/],['Bayt 2 düşük bayt',c=>/d\[2\]=/.test(c)&&!/d\[2\]=[^;]*>>8/.test(c)],['Bayt 3 yüksek bayt',/d\[3\]=[^;]*>>8/]],sol:`void encode_battery(float volt, float amp, uint8_t d[8]) {
   uint16_t v = (uint16_t)(volt / 0.1f + 0.5f);
   int16_t  i = (int16_t)(amp / 0.1f);
   uint16_t u = (uint16_t)i;

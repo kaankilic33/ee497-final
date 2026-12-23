@@ -57,7 +57,7 @@ uint8_t ch   = reg & ⟦0x0F¦15¦0xF¦0b1111⟧;`,bw:['7. biti en sağa getir.'
 }`,bad:{2:'[[=]] atama. Pedala basılmasa da fren açılır. [[==]] olmalı.',7:'[[else;]] noktalı virgülle bitti: alttaki blok **her zaman** çalışır ve fren hemen kapanır.'},hints:['Karşılaştırma mı, atama mı?','else’in sonunda ne var?'],why:'5. satır da göz aldatıyor: girinti var ama süslü parantez yok; LIGHT_ON hızdan bağımsız çalışır. Belki istenen budur, belki değil. Parantez kullan.',ref:'L4 s.27–28'},
 {t:'write',q:'Bir baytta kaç tane 1 olduğunu sayan fonksiyonu yaz.',starter:`uint8_t count_ones(uint8_t v) {
 
-}`,checks:[['Sayaç var',/=0[;,]/],['Döngü',/for\(|while\(/],['En sağdaki bite bakıyor',/&1|&0x01|%2|&\(1<</],['Kaydırıyor',/>>=?1|>>\w|<<\w|\/=?2/],['Sayacı artırıyor',/\+\+|\+=/],['Döndürüyor',/return\w+;/]],sol:`uint8_t count_ones(uint8_t v) {
+}`,checks:[['Sayaç var',/=0[;,]/],['Döngü',/for\(|while\(/],['En sağdaki bite bakıyor',/&1|&0x01|%2|&\(1<</],['Kaydırıyor',/>>=?1|>>\w|<<\w|\/=?2/],['Sayacı artırıyor',c=>/\+\+|\+=|(\w+)=\1\+1/.test(c.replace(/for\([^)]*\)/g,''))],['Döndürüyor',/return\w+;/]],sol:`uint8_t count_ones(uint8_t v) {
   uint8_t n = 0;
   for (uint8_t i = 0; i < 8; i++) {
     if (v & 1) n++;
@@ -95,7 +95,7 @@ swap(⟦&x⟧, &y);`,bw:['Adres alacak, o yüzden pointer.','a’nın gösterdi�
 ],z:[
 {t:'write',q:'Bir dizideki en büyük sıcaklığı bulan fonksiyonu yaz.',starter:`int16_t max_temp(const int16_t *t, uint8_t n) {
 
-}`,checks:[['İlk elemanla başlıyor',/=t\[0\]|=\*t/],['Döngü n’e kadar',/<n|<=n-1|n--/],['Karşılaştırıyor',/>/],['Büyüğü saklıyor',/=t\[\w+\];|=\*/],['Döndürüyor',/return\w+;/]],sol:`int16_t max_temp(const int16_t *t, uint8_t n) {
+}`,checks:[['İlk elemanla başlıyor',/=t\[0\]|=\*t/],['Döngü n’e kadar',/<n|<=n-1|n--/],['Karşılaştırıyor',/>/],['Büyüğü saklıyor',/if\([^;]*\)\{?\w+=(t\[\w+\]|\*)|=[^;]*\?/],['Döndürüyor',/return\w+;/]],sol:`int16_t max_temp(const int16_t *t, uint8_t n) {
   int16_t m = t[0];
   for (uint8_t i = 1; i < n; i++) {
     if (t[i] > m) m = t[i];

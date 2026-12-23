@@ -1,7 +1,7 @@
 /* Çekirdek: işaretleme, C renklendirme, alıştırma türleri, ilerleme kaydı */
 (function(){
 'use strict';
-const EE=window.EE={lessons:[],exam:[],mocks:[],book:{},W:{},store:{}};
+const EE=window.EE={Z:{},zero(o){for(const k in o)EE.Z[k]=o[k]},lessons:[],exam:[],mocks:[],book:{},W:{},store:{}};
 const LS='ee497-v1';
 try{EE.store=JSON.parse(localStorage.getItem(LS))||{}}catch(e){}
 EE.save=()=>{try{localStorage.setItem(LS,JSON.stringify(EE.store))}catch(e){}};
@@ -97,7 +97,11 @@ mcq(q,b){
   if(multi)b.append(el('<p class="tr">Birden fazla doğru var, hepsini seç.</p>'));
   b.append(w);
   return{grade(){const good=A.filter(i=>S.has(i)).length,bad=[...S].filter(i=>!A.includes(i)).length;[...w.children].forEach(c=>{const i=+c.dataset.i;c.classList.remove('r','w');if(S.has(i))c.classList.add(A.includes(i)?'r':'w')});return Math.max(0,(good-bad)/A.length)},
-    solve(){S=new Set(A);[...w.children].forEach(c=>{c.classList.remove('w','sel');c.classList.toggle('r',A.includes(+c.dataset.i))})},lock(){w.dataset.lock=1},empty:()=>!S.size}},
+    drop(i){const c=[...w.children].find(c=>+c.dataset.i===i);if(c){c.disabled=true;c.classList.add('gone');S.delete(i);c.classList.remove('sel')}},
+    solve(){S=new Set(A);[...w.children].forEach(c=>{c.classList.remove('w','sel');c.classList.toggle('r',A.includes(+c.dataset.i))})},lock(){w.dataset.lock=1},empty:()=>!S.size,
+    reveal(){[...w.children].forEach(c=>{if(A.includes(+c.dataset.i))c.classList.add('r')})},
+    tell(){const X=q.x||{},W=X.w||{},lt=i=>'ABCDEFGH'[ord.indexOf(i)],li=i=>`<li><strong>${lt(i)}) ${inl(q.o[i])}</strong><br>${inl(W[i])}</li>`,bad=ord.filter(i=>!A.includes(i)&&W[i]),me=bad.filter(i=>S.has(i)),ot=bad.filter(i=>!S.has(i));
+      return{right:A.slice().sort((a,b)=>ord.indexOf(a)-ord.indexOf(b)).map(i=>`<p class="ra">${lt(i)}) ${inl(q.o[i])}</p>`).join(''),mine:me.length?`<h5>Senin seçtiğin neden olmuyor?</h5><ul>${me.map(li).join('')}</ul>`:'',more:ot.length?`<h5>${me.length?'Öteki şıklar':'Diğer şıklar'} neden yanlış?</h5><ul>${ot.map(li).join('')}</ul>`:''}}}},
 match(q,b){
   const n=q.p.length,R=shuffle(q.p.map((_,i)=>i),hash(q.q)+3);let cur=null,M={};
   const g=el('<div class="mt"><div></div><div></div></div>'),[L,Rr]=g.children;let lock=false;
@@ -108,7 +112,8 @@ match(q,b){
   b.append(el('<p class="tr">Önce soldan, sonra sağdan karşılığını seç.</p>'),g);cur=0;up();
   const eq=(i,j)=>q.p[i][1]===q.p[j][1];
   return{grade(){let g=0;[...L.children].forEach((c,i)=>{c.classList.remove('r','w','sel');if(i in M){const ok=eq(i,M[i]);g+=ok;c.classList.add(ok?'r':'w')}});return g/n},
-    solve(){M={};q.p.forEach((_,i)=>M[i]=i);cur=null;clr();up();[...L.children].forEach(c=>c.classList.add('r'))},lock(){lock=true},empty:()=>!Object.keys(M).length}},
+    solve(){M={};q.p.forEach((_,i)=>M[i]=i);cur=null;clr();up();[...L.children].forEach(c=>c.classList.add('r'))},lock(){lock=true},empty:()=>!Object.keys(M).length,
+    tell(){const m=(q.x||{}).m||[];return{right:`<ul class="pr">${q.p.map((p,i)=>{const bad=i in M&&!eq(i,M[i]);return`<li class="${bad?'bd':''}"><strong>${inl(p[0])}</strong> → <strong class="to">${inl(p[1])}</strong>${bad?`<em>Sen “${inl(q.p[M[i]][1])}” demiştin.</em>`:''}${m[i]?`<br>${inl(m[i])}`:''}</li>`}).join('')}</ul>`}}}},
 order(q,b){
   const S=q.s,sh=shuffle(S.map((_,i)=>i),hash(q.q)+1);if(sh.every((x,i)=>x===i))sh.reverse();let P=[],lock=false;
   const seq=el('<div class="seq"></div>'),pool=el('<div class="opts"></div>');
@@ -116,7 +121,8 @@ order(q,b){
     sh.filter(x=>!P.includes(x)).forEach(x=>{const o=el(`<button type="button" class="opt"><i>+</i><span>${inl(S[x])}</span></button>`);o.onclick=()=>{if(!lock){P.push(x);up()}};pool.append(o)})};
   b.append(el('<p class="tr">İlk adımdan başlayarak sırayla dokun; geri almak için sıradakine dokun.</p>'),seq,pool);up();
   return{grade(){let g=0;[...seq.children].forEach((c,i)=>{const ok=S[P[i]]===S[i];g+=ok;c.classList.add(ok?'r':'w')});return g/S.length},
-    solve(){P=S.map((_,i)=>i);up();[...seq.children].forEach(c=>c.classList.add('r'))},lock(){lock=true},empty:()=>!P.length}},
+    solve(){P=S.map((_,i)=>i);up();[...seq.children].forEach(c=>c.classList.add('r'))},lock(){lock=true},empty:()=>!P.length,
+    tell(){const m=(q.x||{}).m||[];return{right:`<ol class="pr">${S.map((s,i)=>`<li><strong>${inl(s)}</strong>${m[i]?`<br>${inl(m[i])}`:''}</li>`).join('')}</ol>`}}}},
 fill(q,b){
   const code=q.code!=null,{t,B}=parseBlanks((code?q.code:q.txt).replace(/^\n+|\s+$/g,''));
   const inp=i=>`<input class="blank" data-i="${i}" aria-label="Boşluk ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(5,Math.min(34,Math.max(...B[i].map(a=>a.length))+2))}ch">`;
@@ -127,21 +133,24 @@ fill(q,b){
   return{inputs:I,B,grade(){let g=0;I.forEach((x,i)=>{const ok=okBlank(x.value,B[i],code);g+=ok;x.classList.remove('r','w');if(x.value.trim())x.classList.add(ok?'r':'w');
       x.title=!ok&&code&&B[i].some(a=>nb(a).toLowerCase()===nb(x.value).toLowerCase())?'Büyük/küçük harf farkı var: C harfe duyarlıdır.':''});
       this.note=I.some(x=>x.title)?'Turuncu kalanlardan birinde yalnızca büyük/küçük harf farkı var. C harfe duyarlıdır.':'';return g/B.length},
-    solve(){I.forEach((x,i)=>{x.value=B[i][0];x.style.width=Math.max(5,x.value.length+2)+'ch';x.classList.remove('w');x.classList.add('r')})},lock(){I.forEach(x=>x.readOnly=true)},empty:()=>I.every(x=>!x.value.trim())}},
+    solve(){I.forEach((x,i)=>{x.value=B[i][0];x.style.width=Math.max(5,x.value.length+2)+'ch';x.classList.remove('w');x.classList.add('r')})},lock(){I.forEach(x=>x.readOnly=true)},empty:()=>I.every(x=>!x.value.trim()),
+    tell(f){const src=(code?q.code:q.txt).replace(/^\n+|\s+$/g,''),bw=q.bw||[];
+      return{right:(f<1?(code?EE.codeBox(src.replace(/⟦([\s\S]+?)⟧/g,(m,x)=>x.split('¦')[0]),'Doğru hâli'):`<div class="txt">${md(src.replace(/⟦([\s\S]+?)⟧/g,(m,x)=>'[['+x.split('¦')[0]+']]'))}</div>`):'')+`<h5>Boşluklar neden böyle?</h5><ol class="pr">${B.map((b,i)=>{const v=I[i].value.trim(),bad=v&&!okBlank(v,b,code);return`<li class="${bad?'bd':''}"><code>${esc(b[0])}</code>${bad?`<em>Sen <code>${esc(v)}</code> yazmıştın.</em>`:''} ${bw[i]?inl(bw[i]):''}</li>`}).join('')}</ol>`}}}},
 write(q,b){
   const ta=el('<textarea class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="C kodu"></textarea>');ta.value=(q.starter||'').replace(/^\n+|\s+$/g,'')+'\n';
   ta.style.height=Math.max(210,Math.min(560,(ta.value.split('\n').length+3)*23+30))+'px';
   ta.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end')}if(e.key==='Escape')ta.blur()};
   const l=el('<ul class="chk"></ul>');b.append(ta,l);const st=nc(ta.value);
-  const run=v=>{const c=nc(v);return q.checks.map(k=>typeof k[1]==='function'?!!k[1](c):k[1].test(c))};
+  const run=v=>{const c=nc(v);if(c===nc(q.starter||''))return q.checks.map(()=>false);return q.checks.map(k=>typeof k[1]==='function'?!!k[1](c):k[1].test(c))};
   return{ta,run,grade(){const r=run(ta.value);l.innerHTML=q.checks.map((k,i)=>`<li class="${r[i]?'y':'n'}">${r[i]?'✓':'✗'} ${inl(k[0])}</li>`).join('');return r.filter(Boolean).length/r.length},
-    solve(){l.innerHTML=''},lock(){ta.readOnly=true},empty:()=>nc(ta.value)===st,sol:q.sol}},
+    solve(){l.innerHTML=''},lock(){ta.readOnly=true},empty:()=>nc(ta.value)===st,
+    tell(){return{right:EE.codeBox(q.sol,'Örnek çözüm')+(q.walk?`<h5>Bu kod sıfırdan nasıl kuruldu?</h5><ol class="pr">${q.walk.map(w=>`<li><strong>${inl(w[0])}</strong>${md(w[1])}${w[2]?`<pre class="wp">${hl(w[2])}</pre>`:''}</li>`).join('')}</ol>`:'')}}}},
 bug(q,b){
   let S=new Set(),lock=false;const A=Object.keys(q.bad).map(Number);
   const w=el(`<div class="cb"><div class="cap"><span>Hatalı satır${A.length>1?'lara':'a'} dokun (${A.length} tane)</span></div><pre class="bug">${EE.lines(q.code.replace(/^\n+|\s+$/g,''))}</pre></div>`);
   const L=[...w.querySelectorAll('.ln')];L.forEach((x,i)=>{x.tabIndex=0;x.setAttribute('role','button');const f=()=>{if(lock)return;const n=i+1;S.has(n)?S.delete(n):S.add(n);x.classList.remove('r','w');x.classList.toggle('sel',S.has(n))};x.onclick=f;x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
-  b.append(w);const ex=()=>'<ul>'+A.map(n=>`<li><strong>Satır ${n}:</strong> ${inl(q.bad[n])}</li>`).join('')+'</ul>';
-  return{explain:ex,grade(){let g=0,bad=0;S.forEach(n=>{const ok=A.includes(n);ok?g++:bad++;L[n-1].classList.add(ok?'r':'w')});return Math.max(0,(g-bad)/A.length)},
+  b.append(w);
+  return{reveal(){A.forEach(n=>L[n-1].classList.add('r'))},tell(){const no=[...S].filter(n=>!A.includes(n)).sort((a,b)=>a-b),X=q.x||{};return{right:`<ul class="pr">${A.map(n=>`<li><strong>Satır ${n}</strong><br>${inl(q.bad[n])}</li>`).join('')}</ul>${X.fix?EE.codeBox(X.fix,'Düzeltilmiş kod'):''}`,mine:no.length?`<p>İşaretlediğin <strong>${no.join(', ')}. satır</strong> aslında doğruydu, orada düzeltilecek bir şey yok.</p>`:''}},grade(){let g=0,bad=0;S.forEach(n=>{const ok=A.includes(n);ok?g++:bad++;L[n-1].classList.add(ok?'r':'w')});return Math.max(0,(g-bad)/A.length)},
     solve(){S=new Set(A);L.forEach((x,i)=>{x.classList.remove('w','sel');x.classList.toggle('r',A.includes(i+1))})},lock(){lock=true},empty:()=>!S.size}},
 label(q,b){
   let lock=false,V={},cur=null;const D=q.box.map((x,i)=>i).filter(i=>q.box[i][5]);
@@ -156,10 +165,11 @@ label(q,b){
   const act=e=>{const g=e.target.closest('.dz');if(!g||lock)return;const i=g.dataset.i;if(cur){V[i]=cur;cur=null}else delete V[i];up()};
   st.onclick=act;st.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}};
   b.append(el('<p class="tr">Önce aşağıdan kelimeyi, sonra soru işaretli kutuyu seç. Dolu kutuya dokunursan boşalır.</p>'),st,bk);up();
-  return{grade(){up(true);return D.filter(i=>V[i]===q.box[i][4]).length/D.length},solve(){D.forEach(i=>V[i]=q.box[i][4]);up(true)},lock(){lock=true},empty:()=>!used().length}},
+  return{grade(){up(true);return D.filter(i=>V[i]===q.box[i][4]).length/D.length},solve(){D.forEach(i=>V[i]=q.box[i][4]);up(true)},lock(){lock=true},empty:()=>!used().length,
+    tell(){const m=(q.x||{}).m||[];return{right:`<ol class="pr">${D.map((i,k)=>{const bad=V[i]&&V[i]!==q.box[i][4];return`<li class="${bad?'bd':''}"><strong class="to">${esc(q.box[i][4])}</strong>${bad?`<em>Sen “${esc(V[i])}” koymuştun.</em>`:''}${m[k]?`<br>${inl(m[k])}`:''}</li>`}).join('')}</ol>`}}}},
 open(q,b){
   const ta=el('<textarea class="op" aria-label="Cevabın" placeholder="Cevabını kendi cümlelerinle yaz, sonra örnek cevapla karşılaştır."></textarea>');b.append(ta);let shown=false,box=null;
-  const show=api=>{if(shown)return;shown=true;box=el(`<div class="res"><p><strong>Örnek cevap</strong></p>${md(q.ans)}<p><strong>Kendini puanla:</strong> cevabında hangileri var?</p><ul class="chk">${q.pts.map((p,i)=>`<li><label><input type="checkbox"><span>${inl(p)}</span></label></li>`).join('')}</ul></div>`);b.append(box);
+  const show=api=>{if(shown)return;shown=true;box=el(`<div class="res"><div class="tell"><h5>Örnek cevap</h5>${md(q.ans)}${q.x&&q.x.d?`<h5>Bu cevap nasıl kurulur?</h5>${md(q.x.d)}`:''}</div><p><strong>Kendini puanla:</strong> cevabında hangileri var?</p><ul class="chk">${q.pts.map((p,i)=>`<li><label><input type="checkbox"><span>${inl(p)}</span></label></li>`).join('')}</ul></div>`);b.append(box);
     box.onchange=()=>api.onself&&api.onself(api.frac())};
   return{open:true,ta,show,frac:()=>box?[...box.querySelectorAll('input:checked')].length/q.pts.length:0,grade(){show(this);return this.frac()},solve(){show(this)},lock(){},empty:()=>!ta.value.trim()}}
 };
@@ -171,7 +181,9 @@ EE.exercise=(q,o)=>{
   let api;try{api=T[q.t](q,bd)}catch(err){console.error('soru',o.id,err);bd.textContent='Soru yüklenemedi.';return{root,q,grade:()=>0,finish(){return 0}}}
   if(EE.getScore(o.id)>=1)root.classList.add('done');
   const H=q.hints||[];
-  const why=()=>(q.why?md(q.why):'')+(q.bw?'<ol class="bwl">'+q.bw.map(x=>`<li>${inl(x)}</li>`).join('')+'</ol>':'')+(api.explain?api.explain():'')+(api.sol?EE.codeBox(api.sol,'Örnek çözüm'):'');
+  /* doğru da olsa yanlış da olsa: doğru cevap, seninki neden olmadı, sıfırdan anlatım */
+  const why=f=>{const t=api.tell?api.tell(f):{},x=q.x||{};
+    return`<div class="tell"><h5>Doğru cevap</h5>${t.right||''}${t.mine||''}${q.why||x.d?`<h5>Neden? Sıfırdan anlatalım</h5>${x.d?md(x.d):''}${q.why?md(q.why):''}`:''}${t.more?t.more.replace(/^<h5>(.*?)<\/h5>/,'<details><summary>$1</summary>')+'</details>':''}${x.k?`<p class="kk"><strong>Aklında kalsın:</strong> ${inl(x.k)}</p>`:''}</div>`};
   const say=(cls,html)=>{rs.innerHTML=`<div class="res ${cls}">${html}</div>`};
   const score=f=>{if(o.id)EE.win(o.id,f,act);if(f>=1)root.classList.add('done');if(o.onscore)o.onscore(f)};
   const pct=f=>Math.round(f*100);
@@ -179,11 +191,15 @@ EE.exercise=(q,o)=>{
     if(api.empty()&&!api.open)return say('','<p>Önce bir cevap ver.</p>');
     if(api.open){api.onself=score;api.show(api);return}
     const f=api.grade();score(f);
-    if(f>=1)say('g','<p><strong>Doğru.</strong></p>'+why());else say('x',`<p><strong>${f>0?`%${pct(f)} doğru.`:'Henüz değil.'}</strong> ${inl(api.note||'Yanlış işaretlenenleri düzelt'+(H.length||q.walk?' ya da yardım al':'')+'.')}</p>`)};
-  const solve=()=>{if(api.open){api.onself=score;api.show(api);return}api.solve();say('','<p><strong>Çözüm</strong></p>'+why())};
-  if(!o.mock){act.append(EE.btn(api.open?'Örnek cevabı göster':'Kontrol et',check,'pri'));if((H.length||q.walk||q.bw)&&!o.side){const hb=EE.btn('Yardım al',()=>{hb.remove();EE.help(q).forEach(x=>hs.append(x))});act.append(hb)}if(!api.open)act.append(EE.btn('Çözümü göster',solve))}
+    if(f>=1)say('g','<p><strong>Doğru bildin.</strong> Tesadüf olmasın diye sebebine de bak.</p>'+why(f));
+    else{say('x',`<p><strong>${f>0?`%${pct(f)} doğru.`:'Bu sefer olmadı.'}</strong> ${inl(api.note||'Sorun değil, sebebini öğrenince bir dahakine bileceksin.')}</p>`+why(f));if(api.reveal)api.reveal();again()}};
+  /* cevabı gördükten sonra aynı soruyu boş hâliyle yeniden çöz */
+  const again=()=>{if(q.t==='write')return;api.lock();[...act.children].forEach(b=>b.remove());const go=()=>{const n=EE.exercise(q,o);root.replaceWith(n.root);n.root.tabIndex=-1;n.root.focus({preventScroll:true});const y=n.root.getBoundingClientRect().top;if(y<120||y>innerHeight-200)scrollBy({top:y-130,behavior:EE.anim()?'smooth':'instant'})};
+    act.append(EE.btn('Anladım, tekrar çözeyim',go,'pri'))};
+  const solve=()=>{if(api.open){api.onself=score;api.show(api);return}api.solve();say('',why(1));again()};
+  if(!o.mock){act.append(EE.btn(api.open?'Örnek cevabı göster':'Kontrol et',check,'pri'));if(EE.hasHelp(q)){const hb=EE.btn('Yardım al',()=>{hb.remove();EE.help(q,api).forEach(x=>hs.append(x))},'help');act.append(hb)}if(!api.open)act.append(EE.btn('Çözümü göster',solve))}
   return{root,q,api,check,solve,finish(cb){ /* deneme sınavı: puanla ve kilitle */
-    const f=api.empty()?0:api.grade();if(api.open){api.onself=cb;api.show(api)}else{say(f>=1?'g':'x',`<p><strong>${Math.round(f*q.pt*10)/10} / ${q.pt} puan</strong></p>`);act.append(EE.btn('Çözümü göster',b=>{api.solve();rs.insertAdjacentHTML('beforeend','<div class="res">'+why()+'</div>');b.remove()}))}api.lock();return f}}};
+    const f=api.empty()?0:api.grade();if(api.open){api.onself=cb;api.show(api)}else{say(f>=1?'g':'x',`<p><strong>${Math.round(f*q.pt*10)/10} / ${q.pt} puan</strong></p>`);rs.insertAdjacentHTML('beforeend','<div class="res">'+why(f)+'</div>');if(api.reveal)api.reveal()}api.lock();return f}}};
 
 /* ders blokları */
 EE.block=(b,id)=>{
@@ -192,7 +208,7 @@ EE.block=(b,id)=>{
   if(b.w)return EE.mount(b.w,b.opt);
   if(b.key)return el(`<div class="key"><b class="k">${inl(b.key)}</b>${md(b.why)}${b.ex?`<div class="ex"><strong>Sınavda:</strong> ${inl(b.ex)}</div>`:''}</div>`);
   if(b.ana)return el(`<div class="ana">${md(b.ana)}</div>`);
-  if(b.fix)return el(`<div class="fix">${md('**Slayt notu.** '+b.fix)}</div>`);
+  if(b.fix)return el(`<details class="fix"><summary>Slayta bakacaksan: orada küçük bir yanlışlık var</summary>${md(b.fix)}</details>`);
   if(b.code)return el(EE.codeBox(b.code,b.cap));
   if(b.tbl)return el(`<div class="tw"><table><thead><tr>${b.tbl[0].map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead><tbody>${b.tbl.slice(1).map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
   if(b.img)return el(EE.fig(b.img,b.cap));

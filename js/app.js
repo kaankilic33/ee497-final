@@ -14,7 +14,7 @@ const kod=L=>L.nc?'<span class="nocode">Kod sorusu yok, sözel çalış</span>':
 const lab=id=>EE.labs.find(x=>x.id===id),labP=l=>{const a=EE.labIds(l);return a.length?a.filter(done).length/a.length:0};
 
 
-const TRK=[['C ve donanım temelleri','C’yi hiç bilmiyorsan buradan. Sonraki derslerdeki her kod bunların üstüne kurulu.',[4,5,6]],['Haberleşme ve yazılım mimarisi','Çipler nasıl konuşur, kod nasıl katmanlanır, görevler nasıl paylaşılır.',[7,8,9]],['Kontrol, model ve güvenlik','Motoru döndüren hesap, onu üreten model ve işler ters gidince olanlar.',[10,11,12,14]]];
+const TRK=[['Buradan başla','Elektronik ya da kod hakkında hiçbir şey bilmediğini varsayar. Yarım saatte bütün dersin dilini öğrenirsin.',[0]],['C ve donanım temelleri','C’yi hiç bilmiyorsan buradan. Sonraki derslerdeki her kod bunların üstüne kurulu.',[4,5,6]],['Haberleşme ve yazılım mimarisi','Çipler nasıl konuşur, kod nasıl katmanlanır, görevler nasıl paylaşılır.',[7,8,9]],['Kontrol, model ve güvenlik','Motoru döndüren hesap, onu üreten model ve işler ters gidince olanlar.',[10,11,12,14]]];
 const card=L=>{const p=Math.round(prog(L)*100),sd=EE.secIds(L).filter(done).length,q=EE.exIds(L),qd=q.filter(done).length;return`<a class="lcard ${p===100?'full':''}" href="#/ders/${L.id}" style="--lc:var(--${L.w})"><span class="art"><b>${L.id}</b>${EE.glyph(L.id)}</span><span class="tx"><strong>${L.title}</strong><span class="sm">${L.sub}</span><span class="bar"><i style="width:${p}%"></i></span><span class="st">${sd}/${L.sec.length} durak, ${qd}/${q.length} soru${L.nc?', kod yok':''}</span></span></a>`};
 const map=()=>TRK.map(t=>`<section class="trk"><h2>${t[0]}</h2><p>${t[1]}</p><div class="cards">${t[2].map(byId).filter(Boolean).map(card).join('')}</div></section>`).join('');
 const nextStop=()=>{const l=EE.store.last;if(l){const m=l.match(/^#\/ders\/(\d+)\/?(\w*)/),L=m&&byId(m[1]);if(L){const s=L.sec.find(x=>x.id===m[2]);return[l,`Ders ${L.id}: ${s?s.t:m[2]==='antrenman'?'Antrenman':L.title}`]}}return['#/ders/'+EE.lessons[0].id,'Ders '+EE.lessons[0].id+': '+EE.lessons[0].title]};
@@ -22,12 +22,12 @@ function home(){
   const nq=EE.lessons.reduce((a,l)=>a+EE.exIds(l).length,0),x=EE.xp(),r=EE.rank(x),n=nextStop(),fresh=!EE.store.last;
   const wave=ph=>{let d='';for(let i=0;i<=240;i++){const t=i/240*1200,y=30+20*Math.sin(t/1200*Math.PI*26+ph);d+=(i?'L':'M')+t.toFixed(1)+' '+y.toFixed(1)}return d};
   M.innerHTML=`<div class="home"><section class="hero"><svg class="busw" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="p2" d="${wave(Math.PI)}"/><path class="p1" d="${wave(0)}"/></svg>
-  <div class="hg2"><div><h1>EE 497 finaline sıfırdan hazırlan</h1><p class="lead">Kısa duraklar halinde ilerlersin: önce dinle, sonra dokunup dene, dersin sonunda kolaydan zora soru çöz. ${EE.lessons.length} ders, ${nq} alıştırma, hocanın projelerinden ${EE.labs.length} laboratuvar, ${EE.exam.length} hikâyeli sınav sorusu.</p><div class="cta"><a href="${n[0]}">${fresh?'İlk dersten başla':'Devam et'}</a><a href="#/sinav">Sınav sorularına geç</a></div></div>
+  <div class="hg2"><div><h1>EE 497 finaline sıfırdan hazırlan</h1><p class="lead">Hiç bilmiyorsan sorun değil. Her durak önce kelimeleri öğretir, sonra kart kart anlatır, arada sorar. Altı noktalı bir kelimeye dokunursan ne demek olduğunu görürsün. ${EE.lessons.length} ders, ${nq} alıştırma, hocanın projelerinden ${EE.labs.length} laboratuvar, ${EE.exam.length} hikâyeli sınav sorusu.</p><div class="cta"><a href="${n[0]}">${fresh?'İlk dersten başla':'Devam et'}</a><a href="#/sinav">Sınav sorularına geç</a></div></div>
   <div class="pcard"><div class="ring" style="--p:${r.f*100}"><span>${x}<small>puan</small></span></div><div><b>${r.t}</b><p>${r.next?`${r.next} olmana ${r.left} puan kaldı.`:'En üst seviyedesin.'}</p><p class="nx">Sırada: ${n[1]}</p><p>${EE.streak()>1?EE.streak()+' gündür üst üste çalışıyorsun.':'Yarın da gelirsen serin başlar.'}</p></div></div></div></section>
   <section class="ann"><div><h2>Hoca ne dedi, ne yapmalı?</h2><p>Duyuruya göre bu dört konudan <strong>kod sorusu yok</strong>: AUTOSAR, model-based design, ASW–BSW integration ve Simulink’e giriş. Kalan her konudan kod gelebilir. Hoca ayrıca LMS’teki <strong>MPLAB projelerine</strong> bakmanı öneriyor.</p></div><div class="annl"><a href="#/tahmin"><strong>Soru nereden gelir?</strong><span>Ders ders tahmin ve beklenen soru kalıbı</span></a><a href="#/proje"><strong>Proje laboratuvarı</strong><span>Hocanın kodunu satır satır çalıştır</span></a></div></section>
   ${map()}
   <div class="two"><section><h2>Vaktin azsa önce bunlar</h2><ul class="must">${[['Pointer’lar: & ve *','#/ders/5/pointer','C’nin anahtarı'],['Timer ve interrupt','#/ders/6/isr','kod + “sorun ne?”'],['Mutex ve lost update','#/ders/9/mutex','önceki sınavda çıktı'],['Güvenli queue: 7 şart','#/ders/9/queue','kod + sözel'],['Proje: üç işi tek timer’la','#/proje/gorev','kod'],['Bit maskeleri','#/ders/4/bit','kod'],['CAN arbitration ve CRC','#/ders/7/hat','hesap'],['Struct ve union','#/ders/5/struct','kod'],['ASIL, FTTI, safe state','#/ders/14/iso','senaryo'],['PID: Ki neden var?','#/ders/10/ornek','hesap + kod'],['AUTOSAR katmanları','#/ders/8/katman','şema, sözel'],['45 V hikâyesi','#/sinav/buck-over','sözel']].map(m=>`<li><a href="${m[1]}"><span>${m[0]}</span><span>${m[2]}</span></a></li>`).join('')}</ul></section>
-  <section><h2>Nasıl çalışmalı?</h2>${md('1. **Durakları sırayla geç.** Her durak bir soruyla başlar, kısa bir denemeyle biter.\n2. **Çözülmüş boşluklara dokun.** Oraya ne geldiğini ve neden geldiğini yanında okursun.\n3. **Ders bitince Antrenman’a gir.** Kolay, orta, zor diye ilerler.\n4. **Projeler’de Step Over de.** Hocanın kodu satır satır çalışır, değişkenleri izlersin.\n5. **Sorular’da hikâyeyi oku, kâğıda çöz.** C yazamıyorsan yandaki anlatım kodu sıfırdan, satır satır kurdurur.\n6. **Deneme sınavını süre tutarak yap.** Sınavda da Açık kitap sayfasındaki slayt numaralarını kullan.')}<p class="tr">Anlatım C ile (Ders 4) başlar. Ders 2 ve 3 kısa olduğu için doğrudan Sorular bölümünde. 13 numaralı ders notların arasında yoktu.</p></section></div></div>`;
+  <section><h2>Nasıl çalışmalı?</h2>${md('1. **Ders 0’dan başla.** ECU, pin, register, bit… Sonraki her şey bunların üstünde.\n2. **Kartları sırayla geç.** Bilmediğin kelimeye dokun, kod satırına dokun; ikisi de Türkçe açıklanır.\n3. **Ders bitince Antrenman’a gir.** Kolay, orta, zor diye ilerler.\n4. **Projeler’de Step Over de.** Hocanın kodu satır satır çalışır, değişkenleri izlersin.\n5. **Sorular’da hikâyeyi oku, kâğıda çöz.** C yazamıyorsan **Yardım al** de: C koçu yazdığın kodu okur, sıradaki satırı buldurur.\n6. **Deneme sınavını süre tutarak yap.** Sınavda da Açık kitap sayfasındaki slayt numaralarını kullan.')}<p class="tr">Ders 0 hazırlıktır, notlarda yoktur. Ders 2 ve 3 kısa olduğu için doğrudan Sorular bölümünde. 13 numaralı ders notların arasında yoktu.</p></section></div></div>`;
 }
 /* derste gösterilmeyen slayt görsellerini sayfa numarasına göre bölümlere dağıt */
 const pagesOf=r=>{const o=[];r.replace(/^L\d+ s\./,'').split(/,\s*/).forEach(x=>{const m=x.match(/(\d+)(?:[–-](\d+))?/);if(m)for(let i=+m[1];i<=+(m[2]||m[1]);i++)o.push(i)});return o};
@@ -52,25 +52,52 @@ function lesson(id,sec){
   if(!sec)return overview(L);
   if(sec==='antrenman')return drill(L);
   const k=L.sec.findIndex(s=>s.id===sec),s=L.sec[k];if(!s)return overview(L);
-  EE.resetFlip();
-  M.innerHTML=strip(L,sec)+`<header class="band" style="--lc:var(--${L.w})"><span class="big">${k+1}</span><div><h1>${s.t}</h1><p>${s.h||''}</p>${s.nc||L.nc?'<p class="kd"><span class="nocode">Kod sorusu yok, sözel çalış</span></p>':''}</div>${EE.glyph(L.id)}</header><div class="flow" style="--lc:var(--${L.w})"><div class="wire" aria-hidden="true"><i></i></div></div>`;
-  center();const F=M.querySelector('.flow'),add=adder(F);
-  s.b.forEach((x,i)=>add(EE.block(x,`${L.id}.${s.id}.${i}`)));
-  const X=extra(L)[s.id];if(X&&X.length)add(el(`<details class="more"><summary>Bu bölümün diğer slaytları (${X.length})</summary><div class="gal">${X.map(n=>EE.fig(L.id+'-'+n,'Ders '+L.id+', slayt '+n)).join('')}</div></details>`));
-  const n=L.sec[k+1],sid=`s.${L.id}.${s.id}`,to=n?`#/ders/${L.id}/${n.id}`:`#/ders/${L.id}/antrenman`;
-  const nb=el(`<div class="nextc"><p>${done(sid)?'Bu durağı daha önce tamamladın.':'Durağın sonu. Devam edince 10 puan alırsın.'}</p><a href="${to}"><small>Sıradaki</small><strong>${n?n.t:'Antrenman: '+EE.exIds(L).length+' soru'}</strong><span>${n?n.h||'':'Kolaydan zora doğru, istediğin yerde bırak.'}</span></a>${k?`<a class="bk2" href="#/ders/${L.id}/${L.sec[k-1].id}">Önceki: ${L.sec[k-1].t}</a>`:''}</div>`);
-  nb.querySelector('a').addEventListener('click',e=>EE.win(sid,1,e.currentTarget));add(nb);
-  spyOn(F);
+  deck(L,s,k);
+}
+/* kart kart ders: kelimeler, sıfırdan anlatım, konu, özet */
+const cardsOf=(L,s,k)=>{
+  const key=L.id+'.'+s.id,Z=EE.Z[key]||{},C=[],bid=i=>`${key}.${i}`,sid='s.'+key;
+  if(Z.w){C.push({f:()=>[EE.words(Z.w)]});if(Z.w.length>2)C.push({q:1,f:()=>[EE.wordGame(Z.w,'m.'+key+'.w')]})}
+  (Z.a||[]).forEach((x,i)=>C.push({f:()=>[typeof x==='string'?el(`<div class="zr"><span class="tag">Sıfırdan</span>${md(x)}</div>`):EE.block(x,bid('a'+i))],q:!!(x.mini||x.sort)}));
+  const yani=i=>Z.y&&Z.y[i]?[el(`<div class="yani"><span class="tag">Yani?</span>${md(Z.y[i])}</div>`)]:[];
+  let pend=[];const flush=()=>{if(pend.length){const p=pend;pend=[];C.push({f:()=>p.flatMap(x=>x())})}};
+  s.b.forEach((x,i)=>{const mk=()=>[EE.block(x,bid(i)),...yani(i)];
+    if(typeof x==='string'){pend.push(mk);return}
+    if((x.fix||x.more)&&!pend.length&&C.length){const c=C[C.length-1],f=c.f;c.f=()=>[...f(),...mk()];return}
+    const p=pend;pend=[];C.push({q:!!(x.mini||x.sort),f:()=>[...p.flatMap(y=>y()),...mk()]})});
+  flush();
+  const X=extra(L)[s.id],n=L.sec[k+1],to=n?`#/ders/${L.id}/${n.id}`:`#/ders/${L.id}/antrenman`;
+  C.push({end:1,f:()=>{const o=[el(`<div class="fin"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><path d="M36 62L54 80L86 42"/></svg><div><h2>Durak bitti</h2><p>${done(sid)?'Bu durağı daha önce de tamamlamıştın. Tekrar iyidir.':'10 puan kazandın.'}</p></div></div>`)];
+    if(Z.o)o.push(el(`<div class="ozt"><h3>Bu duraktan aklında kalması gereken</h3><ol>${Z.o.map(x=>`<li>${inl(x)}</li>`).join('')}</ol></div>`));
+    o.push(el(`<div class="nextc"><a href="${to}"><small>Sıradaki</small><strong>${n?n.t:'Antrenman: '+EE.exIds(L).length+' soru'}</strong><span>${n?n.h||'':'Kolaydan zora doğru, istediğin yerde bırak.'}</span></a></div>`));
+    if(X&&X.length)o.push(el(`<details class="more"><summary>Bu bölümün diğer slaytları (${X.length})</summary><div class="gal">${X.map(n=>EE.fig(L.id+'-'+n,'Ders '+L.id+', slayt '+n)).join('')}</div></details>`));return o}});
+  return C};
+function deck(L,s,k){
+  EE.resetFlip();const key=L.id+'.'+s.id,sid='s.'+key,C=cardsOf(L,s,k),N=C.length,P=EE.store.pos||(EE.store.pos={}),all=!!EE.store.all;let i=Math.min(P[key]||0,N-1);if(done(sid)&&i===N-1)i=0;
+  M.innerHTML=`<div class="dk" style="--lc:var(--${L.w})"><header class="lsh"><a class="btn" href="#/ders/${L.id}">Ders ${L.id}</a><div class="segs" role="progressbar" aria-label="Durakta ilerleme" aria-valuemin="1" aria-valuemax="${N}">${C.map(()=>'<i></i>').join('')}</div><button type="button" class="btn alt">${all?'Kart kart göster':'Tek sayfada göster'}</button></header><div class="lst"><p>${k+1}. durak, toplam ${L.sec.length}${s.nc||L.nc?'. Kod sorusu yok, sözel çalış':''}</p><h1>${s.t}</h1><p class="lh">${s.h||''}</p></div><div class="deck"></div><nav class="lsn" aria-label="Kartlar"><button type="button" class="btn" data-a="p">Geri</button><span></span><button type="button" class="btn pri" data-a="n">Devam</button></nav></div>`;
+  const D=M.querySelector('.deck'),W=M.querySelector('.dk'),bp=W.querySelector('[data-a=p]'),bn=W.querySelector('[data-a=n]'),sg=W.querySelector('.segs'),nodes=[];
+  const get=j=>nodes[j]||(nodes[j]=(()=>{const c=el('<div class="kart" tabindex="-1"></div>');C[j].f().forEach(x=>c.append(x));return c})());
+  W.querySelector('.alt').onclick=()=>{EE.store.all=!all;EE.save();deck(L,s,k);scrollTo({top:0})};
+  if(all){C.forEach((c,j)=>D.append(get(j)));W.classList.add('all');const z=get(N-1).querySelector('.nextc a');z.addEventListener('click',()=>EE.win(sid,1,z));return}
+  const lbl=()=>{const c=C[i],a=c.q&&!get(i).querySelector('.mini.done')&&!get(i).querySelector('.mr>*');bn.textContent=a?'Sonra çözerim':'Devam';bn.classList.toggle('pri',!a)};
+  const show=(mv)=>{const c=get(i);D.replaceChildren(c);[...sg.children].forEach((x,j)=>x.className=j<i?'d':j===i?'c':'');sg.setAttribute('aria-valuenow',i+1);W.querySelector('.lsn span').textContent=`${i+1} / ${N}`;bp.disabled=!i;bn.hidden=i===N-1;W.classList.toggle('ilk',i>0);P[key]=i;EE.save();lbl();
+    if(mv){scrollTo({top:0,behavior:'instant'});c.focus({preventScroll:true});if(EE.anim()&&c.animate)c.animate([{transform:`translateX(${mv*46}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.3,1)'})}
+    if(C[i].end&&!done(sid)){EE.win(sid,1,c.querySelector('.fin svg'));EE.spark(c.querySelector('.fin svg'),40)}};
+  const go=d=>{const j=i+d;if(j<0||j>=N)return;i=j;show(d)};
+  bp.onclick=()=>go(-1);bn.onclick=()=>go(1);D.addEventListener('click',()=>setTimeout(lbl,0));
+  const my=run,kd=e=>{if(my!==run)return removeEventListener('keydown',kd);if(e.target.closest('input,textarea,select,dialog,.gp')||e.ctrlKey||e.altKey||e.metaKey)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};addEventListener('keydown',kd);
+  show(0);
 }
 /* ders sonu antrenmanı: tek tek, kolaydan zora */
 function drill(L){
   const Q=EE.pr[L.id]||[],NM=['','Kolay','Orta','Zor'];let i=Q.findIndex(q=>!done(q.id));if(i<0)i=0;
-  M.innerHTML=strip(L,'antrenman')+`<header class="band" style="--lc:var(--${L.w})"><span class="big">?</span><div><h1>Antrenman: Ders ${L.id}</h1><p>${L.title}. Takıldığın soruda “Yardım al” de.</p></div>${EE.glyph(L.id)}</header><div class="drill" style="--lc:var(--${L.w})"><div class="lv">${[1,2,3].map(v=>`<div><b>${NM[v]}</b><span class="n"></span><div class="dots">${Q.map((q,k)=>q.lv===v?`<button type="button" data-k="${k}" aria-label="Soru ${k+1}, ${NM[v]}">${k+1}</button>`:'').join('')}</div></div>`).join('')}</div><div class="cardq"></div><div class="dn"><button type="button" class="btn" data-a="p">Önceki</button><span class="cmb" aria-live="polite"></span><button type="button" class="btn pri" data-a="n">Sonraki soru</button></div></div>`;
+  M.innerHTML=strip(L,'antrenman')+`<header class="band" style="--lc:var(--${L.w})"><span class="big">?</span><div><h1>Antrenman: Ders ${L.id}</h1><p>${L.title}. Cevabın doğru da olsa yanlış da olsa altında sebebi sıfırdan anlatılır.</p></div>${EE.glyph(L.id)}</header><div class="drill" style="--lc:var(--${L.w})"><div class="lv">${[1,2,3].map(v=>`<div><b>${NM[v]}</b><span class="n"></span><div class="dots">${Q.map((q,k)=>q.lv===v?`<button type="button" data-k="${k}" aria-label="Soru ${k+1}, ${NM[v]}">${k+1}</button>`:'').join('')}</div></div>`).join('')}</div><div class="cardq"></div><div class="dn"><button type="button" class="btn" data-a="p">Önceki</button><span class="cmb" aria-live="polite"></span><button type="button" class="btn pri" data-a="n">Sonraki soru</button></div><div class="rv"></div></div>`;
   center();const C=M.querySelector('.cardq'),D=M.querySelector('.drill'),cm=M.querySelector('.cmb');
-  const dots=()=>{D.querySelectorAll('.dots button').forEach(b=>{const q=Q[b.dataset.k];b.classList.toggle('ok',done(q.id));b.classList.toggle('on',+b.dataset.k===i);b.classList.toggle('half',!done(q.id)&&q.id in(EE.store.q||{}))});D.querySelectorAll('.lv>div').forEach((d,v)=>{const a=Q.filter(q=>q.lv===v+1);d.querySelector('.n').textContent=a.filter(q=>done(q.id)).length+' / '+a.length})};
+  const dots=()=>{D.querySelectorAll('.dots button').forEach(b=>{const q=Q[b.dataset.k];b.classList.toggle('ok',done(q.id));b.classList.toggle('on',+b.dataset.k===i);b.classList.toggle('half',!done(q.id)&&q.id in(EE.store.q||{}))});D.querySelectorAll('.lv>div').forEach((d,v)=>{const a=Q.filter(q=>q.lv===v+1);d.querySelector('.n').textContent=a.filter(q=>done(q.id)).length+' / '+a.length});
+    const w=Q.filter(q=>!done(q.id)&&q.id in(EE.store.q||{})).length;D.querySelector('.rv').innerHTML=w?`<p>Yanlış yapıp henüz düzeltmediğin <strong>${w} soru</strong> var. Bunları bitirmeden sınava girme.</p><button type="button" class="btn" data-a="w">Yanlışlarımı tekrar çöz</button>`:''};
   const show=foc=>{const q=Q[i];C.innerHTML='';const e=EE.exercise(q,{id:q.id,lab:`${i+1}. soru, ${NM[q.lv].toLowerCase()}`,onscore:f=>{dots();cm.textContent=f>=1?(EE.combo()>1?`${EE.combo()} doğru üst üste!`:'Güzel, devam.'):'';if(Q.every(x=>done(x.id)))cm.textContent='Bu dersin bütün sorularını bitirdin!'}});C.append(e.root);dots();cm.textContent='';D.querySelector('[data-a=p]').disabled=!i;D.querySelector('[data-a=n]').textContent=i<Q.length-1?'Sonraki soru':'Başa dön';
     if(foc){const y=D.getBoundingClientRect().top+scrollY-130+D.querySelector('.lv').offsetHeight;scrollTo({top:y,behavior:EE.anim()?'smooth':'instant'})}};
-  D.addEventListener('click',e=>{const b=e.target.closest('.dots button,[data-a]');if(!b)return;if(b.dataset.k!=null)i=+b.dataset.k;else if(b.dataset.a==='p')i=Math.max(0,i-1);else i=(i+1)%Q.length;show(1)});
+  D.addEventListener('click',e=>{const b=e.target.closest('.dots button,[data-a]');if(!b)return;if(b.dataset.k!=null)i=+b.dataset.k;else if(b.dataset.a==='p')i=Math.max(0,i-1);else if(b.dataset.a==='w'){const W=Q.map((q,k)=>k).filter(k=>!done(Q[k].id)&&Q[k].id in(EE.store.q||{}));i=W.find(k=>k>i)??W[0]}else i=(i+1)%Q.length;show(1)});
   if(Q.length)show();else C.innerHTML='<p>Bu ders için soru yok.</p>';
 }
 const row=x=>{const i=EE.exam.indexOf(x)+1;return`<a href="#/sinav/${x.id}"><span class="no">${i}</span><span><strong>${esc(ttl(x))}</strong><span class="d">${esc(x.tr||'')}</span></span><span class="p">Ders ${x.l.join(', ')}<br>${badge(x)}${tried(x)?`<b>${n1(got(x))} / 20</b>`:''}</span></a>`};
@@ -91,7 +118,7 @@ function predict(){
   <div class="heat">${EE.predict.map(p=>`<article class="h${p.h}"><header><h2>${p.t}</h2><span class="lvx"><i></i><i></i><i></i>${H[p.h]}</span></header><p>${inl(p.why)}</p><p><strong>Nasıl sorar?</strong> ${inl(p.form)}</p><p class="hl"><span class="${p.kod?'yescode':'nocode'}">${p.kod?'Kod çıkabilir':'Yalnızca sözel'}</span>${byId(p.l)?`<a class="btn" href="#/ders/${p.l}">Ders ${p.l}</a>`:''}${p.q.map(i=>`<a class="btn" href="#/sinav/${i}">${esc(ttl(q(i)))}</a>`).join('')}</p></article>`).join('')}</div>
   <section class="rel"><h2>Hocanın soru kalıbı</h2>${md('Öğrencilerin anlattığına göre hoca şöyle soruyor: “Bir uygulamada şu sorun var. Sebebi ne? Nasıl önlenir?” Cevabını hep aynı dört adımla kur:\n\n1. **Belirti:** Ne görülüyor? (Hız göstergesi donmuş.)\n2. **Sebep:** Teknik adıyla söyle. (portMAX_DELAY ile sonsuz bekleme.)\n3. **Önlem:** Mekanizmayı adıyla yaz. (Timeout + fallback + hata bayrağı.)\n4. **Neden işe yarar?** Tek cümle. (Gönderici sussa bile alıcı 200 ms’de fark eder.)')}</section>`;
 }
-function lessons(){M.innerHTML=`<div class="eh"><h1>Dersler</h1><p>C’den başlayarak notlardaki sırayla. Bir derse gir, duraklarını geç, sonunda antrenmanını yap.</p></div>${map()}`}
+function lessons(){M.innerHTML=`<div class="eh"><h1>Dersler</h1><p>Hiç bilmiyorsan Ders 0’dan başla, sonrası notlardaki sırayla. Bir derse gir, duraklarını geç, sonunda antrenmanını yap.</p></div>${map()}`}
 
 function examList(){
   M.innerHTML=`<div class="eh"><h1>Çıkabilecek sınav soruları</h1><p>Her soru bir hikâye: bir şirkette, bir araçta ya da laboratuvarda bir şey ters gitmiş ve senden çözmeni istiyorlar. Her soru 20 puan. Türkçe okuyabilir ya da sınavdaki gibi İngilizceye çevirebilirsin. Bunlar tahmindir, gerçek sınavdan alınmadı. <a href="#/tahmin">Soru nereden gelir?</a></p></div><div class="fil"></div><div class="elist"></div>`;
@@ -104,12 +131,11 @@ const langs=on=>{const d=el('<div class="lang" role="group" aria-label="Soru dil
 const part=p=>LG()==='en'||!p.qt?p:{...p,q:p.qt,o:p.ot||p.o};
 function exam(id){
   const x=EE.exam.find(q=>q.id===id);if(!x)return nf();const i=EE.exam.indexOf(x);
-  M.innerHTML=`<div class="eq"><div><article class="paper"><header><span>EE 497 Final</span><span>Soru ${i+1}</span><span>20 puan</span></header><h1>${esc(ttl(x))}</h1><div class="lg"></div><div class="stem">${md(LG()==='en'?x.s:x.st||x.s)}</div></article><div class="qs"></div></div><aside class="side" aria-label="Yardım"><h3>Takılırsan</h3><p style="margin:0">Önce kendin dene. Kod sorularında anlatım sıfırdan başlar ve kodu satır satır kurar. Örnek cevaplar İngilizce, çünkü sınavda İngilizce yazacaksın.</p></aside></div>`;
+  M.innerHTML=`<div class="eq"><article class="paper"><header><span>EE 497 Final</span><span>Soru ${i+1}</span><span>20 puan</span></header><h1>${esc(ttl(x))}</h1><div class="lg"></div><div class="stem">${md(LG()==='en'?x.s:x.st||x.s)}</div></article><p class="tr">Takılırsan her sorunun altındaki <strong>Yardım al</strong> düğmesine bas; adım adım yol gösterir. Örnek cevaplar İngilizce, çünkü sınavda İngilizce yazacaksın.</p><div class="qs"></div></div>`;
   M.querySelector('.lg').append(langs(()=>exam(id)));
-  const Q=M.querySelector('.qs'),S=M.querySelector('.side');
-  x.p.forEach((p,k)=>{const lab='abcdef'[k]+')';Q.append(EE.exercise(part(p),{id:qid(x,k),lab,side:true}).root);
-    const H=EE.help(p);if(H.length){const g=el(`<details class="hg" ${k?'':'open'}><summary>${lab} ${EE.typeName[p.t]}</summary></details>`);H.forEach(h=>g.append(h));S.append(g)}});
-  S.append(el(`<p style="margin:16px 0 0;font-size:15px">Konu anlatımı: ${x.l.map(l=>byId(l)?`<a href="#/ders/${l}">Ders ${l}</a>`:`Ders ${l} (yalnızca notlarda)`).join(', ')}</p>`));
+  const Q=M.querySelector('.qs');
+  x.p.forEach((p,k)=>Q.append(EE.exercise(part(p),{id:qid(x,k),lab:'abcdef'[k]+')'}).root));
+  Q.append(el(`<p class="tr">Konu anlatımı: ${x.l.map(l=>byId(l)?`<a href="#/ders/${l}">Ders ${l}</a>`:`Ders ${l} (yalnızca notlarda)`).join(', ')}</p>`));
   const p=EE.exam[i-1],n=EE.exam[i+1];M.append(el(`<div class="pn"><span>${p?`<a class="btn" href="#/sinav/${p.id}">Önceki</a>`:''}</span><a class="btn" href="#/sinav">Liste</a><span>${n?`<a class="btn pri" href="#/sinav/${n.id}">Sonraki</a>`:''}</span></div>`));
 }
 function mocks(){
@@ -125,6 +151,7 @@ function mock(i){
   M.querySelector('.clock button').onclick=e=>{const b=e.currentTarget;if(b.dataset.c)return fin();b.dataset.c=1;b.textContent='Emin misin? Bitir';setTimeout(()=>{if(!done&&b.isConnected){delete b.dataset.c;b.textContent='Sınavı bitir'}},4000)};
   EE.loop(M.firstElementChild,()=>{if(done)return;const s=Math.max(0,6000-Math.floor((Date.now()-t0)/1000));ck.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(!s)fin()},500);
 }
+const TERM=EE.G.map(g=>[g.t,g.d,g.e||'']).sort((a,b)=>a[0].localeCompare(b[0],'tr'));
 function book(tab){
   tab=tab||'sorun';const T={sorun:'Belirti → çözüm',c:'C kalıpları',sozluk:'Sözlük',slayt:'Slayt hataları'};
   M.innerHTML=`<div class="eh"><h1>Açık kitap</h1><p>Sınavda notlar yanında olacak; asıl mesele doğru slaytı hızlı bulmak. Belirtiyi ara, slayt numarasını gör.</p></div><div class="fil">${Object.entries(T).map(([k,v])=>`<a class="btn ${k===tab?'on':''}" href="#/kitap/${k}">${v}</a>`).join('')}</div><input class="in srch" type="search" placeholder="Ara: overshoot, pull-up, reset…" aria-label="Ara"><div class="r"></div>`;
@@ -132,7 +159,7 @@ function book(tab){
   const nrm=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const tb=(h,r)=>r.length?`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((c,i)=>`<td${i===x.length-1?' style="white-space:nowrap"':''}>${esc(c)||'–'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p style="margin-top:20px">Eşleşme yok. Daha kısa bir kelime dene.</p>';
   const up=()=>{const q=nrm(I.value.trim()),f=a=>a.filter(r=>!q||nrm(r.join(' ')).includes(q));
-    R.innerHTML=tab==='sorun'?tb(['Belirti / ihtiyaç','Sebep','Çözüm','Slayt'],f(B.ps)):tab==='sozluk'?tb(['Terim','Anlamı','Slayt'],f(B.gl)):tab==='slayt'?'<p style="margin-top:18px">Notlarda gördüğüm tutarsızlıklar. Emin olmak istersen hocaya sor.</p>'+tb(['Not','Slayt'],f(B.fx).map(x=>[x[1],x[0]])):f(B.cc).map(c=>EE.codeBox(c[1],`${c[0]} (${c[2]})`)).join('')||'<p>Eşleşme yok.</p>'};I.oninput=up;up();
+    R.innerHTML=tab==='sorun'?tb(['Belirti / ihtiyaç','Sebep','Çözüm','Slayt'],f(B.ps)):tab==='sozluk'?'<h2 style="margin-top:22px">Sade sözlük</h2><p>Sitede altı noktalı görünen kelimelerin hepsi.</p>'+tb(['Terim','Ne demek?','Şöyle düşün'],f(TERM).sort((a,b)=>q?nrm(b[0]).includes(q)-nrm(a[0]).includes(q):0)).replace(/ style="white-space:nowrap"/g,'')+'<h2 style="margin-top:34px">Slayt sözlüğü</h2><p>Hangi terim hangi slaytta, sınavda hızlı bulmak için.</p>'+tb(['Terim','Anlamı','Slayt'],f(B.gl)):tab==='slayt'?'<p style="margin-top:18px">Notlarda gördüğüm tutarsızlıklar. Emin olmak istersen hocaya sor.</p>'+tb(['Not','Slayt'],f(B.fx).map(x=>[x[1],x[0]])):f(B.cc).map(c=>EE.codeBox(c[1],`${c[0]} (${c[2]})`)).join('')||'<p>Eşleşme yok.</p>'};I.oninput=up;up();
 }
 const nf=()=>{M.innerHTML='<div class="eh"><h1>Sayfa bulunamadı</h1><p><a href="#/">Ana sayfaya dön</a></p></div>'};
 let prev='';

@@ -32,14 +32,14 @@ const solved=b=>{
 const mini=(b,id)=>{
   const r=el(`<section class="mini"><header><span class="tag">Hızlı dene</span></header><div class="mq">${md(b.mini)}</div>${b.pre?EE.codeBox(b.pre,b.precap||'C'):''}<div class="mo"></div><div class="mr" aria-live="polite"></div></section>`),o=r.querySelector('.mo'),m=r.querySelector('.mr');
   if(EE.getScore(id)>=1)r.classList.add('done');
-  b.o.forEach((x,i)=>{const [t,w]=Array.isArray(x)?x:[x,''];const k=el(`<button type="button" class="mb">${inl(t)}</button>`);k.onclick=()=>{const ok=i===b.a;[...o.children].forEach(c=>c.classList.remove('r','w'));k.classList.add(ok?'r':'w');m.innerHTML=`<p class="${ok?'g':'x'}"><strong>${ok?'Evet.':'Hayır.'}</strong> ${inl(w||b.y||'')}</p>`;if(ok){r.classList.add('done');EE.win(id,1,k)}};o.append(k)});
+  b.o.forEach((x,i)=>{const [t,w]=Array.isArray(x)?x:[x,''];const k=el(`<button type="button" class="mb">${inl(t)}</button>`);k.onclick=()=>{const ok=i===b.a;[...o.children].forEach(c=>c.classList.remove('r','w'));k.classList.add(ok?'r':'w');const R=b.o[b.a],[rt,rw]=Array.isArray(R)?R:[R,''];if(!ok)o.children[b.a].classList.add('r');m.innerHTML=`<p class="${ok?'g':'x'}"><strong>${ok?'Evet.':'Hayır.'}</strong> ${inl(w||(ok?b.y:'')||'')}</p>`+(ok?'':`<p class="g"><strong>Doğrusu: ${inl(rt)}.</strong> ${inl(rw||b.y||'')}</p>`);if(ok){r.classList.add('done');EE.win(id,1,k)}};o.append(k)});
   return r};
 const sort=(b,id)=>{
   const r=el(`<section class="mini sort"><header><span class="tag">Kutulara ayır</span><span class="ct"></span></header><div class="mq">${md(b.sort)}</div><div class="card" aria-live="polite"></div><div class="bk">${b.b.map((x,i)=>`<div><button type="button" class="mb" data-k="${i}">${inl(x)}</button><ul></ul></div>`).join('')}</div><div class="mr" aria-live="polite"></div></section>`);
   const c=r.querySelector('.card'),m=r.querySelector('.mr'),ct=r.querySelector('.ct');let k=0;r.style.setProperty('--n',b.b.length);
   const show=()=>{ct.textContent=`${k} / ${b.i.length}`;if(k<b.i.length)c.innerHTML=inl(b.i[k][0]);else{c.innerHTML='Hepsi yerinde.';r.classList.add('done');EE.win(id,1,c)}};
-  r.querySelector('.bk').onclick=e=>{const x=e.target.closest('[data-k]');if(!x||k>=b.i.length)return;const it=b.i[k],ok=+x.dataset.k===it[1];m.innerHTML=`<p class="${ok?'g':'x'}">${ok?(it[2]?inl(it[2]):'Doğru kutu.'):'O kutu değil, bir daha düşün.'}</p>`;
-    if(ok){x.nextElementSibling.append(el(`<li>${inl(it[0])}</li>`));k++;show()}else if(EE.anim()&&c.animate)c.animate([{transform:'translateX(0)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'translateX(0)'}],{duration:260})};
+  r.querySelector('.bk').onclick=e=>{const x=e.target.closest('[data-k]');if(!x||k>=b.i.length)return;const it=b.i[k],ok=+x.dataset.k===it[1];const y=inl(it[2]||(b.r&&b.r[it[1]])||'');m.innerHTML=`<p class="${ok?'g':'x'}"><strong>${ok?'Doğru.':`Hayır, bunun yeri: ${inl(b.b[it[1]])}.`}</strong> ${inl(it[0])}: ${y}</p>`;
+    r.querySelectorAll('.bk ul')[it[1]].append(el(`<li>${inl(it[0])}</li>`));k++;show();if(!ok&&EE.anim()&&c.animate)c.animate([{transform:'translateX(0)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'translateX(0)'}],{duration:260})};
   show();return r};
 
 /* ---------- görseller ---------- */
@@ -65,18 +65,6 @@ EE.block=(b,id)=>{
   if(b.ana)return el(`<div class="ana"><span class="tag">Şöyle düşün</span>${md(b.ana)}</div>`);
   return old(b,id)};
 
-/* ---------- sıfırdan anlatım: her adım bir öncekinin üstüne ---------- */
-EE.walk=(W,lab)=>{
-  const r=el(`<div class="walk"><p class="wl">${esc(lab||'Hiç bilmiyormuşsun gibi, adım adım')}</p><ol></ol><button type="button" class="btn"></button></div>`),o=r.querySelector('ol'),b=r.querySelector('button');let i=0;
-  const lbl=()=>{b.textContent=i?`Devam: ${W[i][0]}`:'Anlatmaya başla'};
-  b.onclick=()=>{const w=W[i];const li=el(`<li><b>${inl(w[0])}</b>${md(w[1])}${w[2]?`<pre>${hl(w[2])}</pre>`:''}</li>`);o.append(li);i++;if(i>=W.length)b.remove();else lbl();li.tabIndex=-1;li.focus({preventScroll:true})};lbl();return r};
-/* bir sorunun yardım bölümü */
-EE.help=q=>{const H=[];
-  if(q.walk)H.push(EE.walk(q.walk));
-  if(q.bw){const B=EE.parseBlanks(q.code!=null?q.code:q.txt).B;H.push(EE.walk(q.bw.map((x,i)=>[`${i+1}. boşluk`,x+` Yani: [[${B[i][0]}]]`]),'Boşlukları tek tek anlat'))}
-  if(q.hints&&q.hints.length){const g=el('<div class="hh"></div>');let n=0;const b=EE.btn(`Kısa ipucu (${q.hints.length})`,()=>{b.before(el(`<div class="hint">${md(q.hints[n])}</div>`));if(++n>=q.hints.length)b.remove();else b.textContent=`Bir ipucu daha (${q.hints.length-n})`});g.append(b);H.unshift(g)}
-  return H};
-
 /* ---------- alıştırma bankası ---------- */
 const TF=['Doğru','Yanlış'];
 EE.practice=(L,g)=>{const out=[];['k','o','z'].forEach((k,i)=>(g[k]||[]).forEach(q=>{
@@ -88,6 +76,7 @@ EE.secIds=L=>L.sec.map(s=>`s.${L.id}.${s.id}`);
 
 /* ---------- ders simgeleri ---------- */
 const G={
+0:'<rect x="30" y="14" width="60" height="52" rx="6"/><rect x="46" y="28" width="28" height="24" rx="3" fill="currentColor"/><path class="dash" d="M4 24H30M4 40H30M4 56H30M90 24H116M90 40H116M90 56H116"/>',
 4:'<g class="g4">'+[1,0,1,1,0,0,1,0].map((b,i)=>`<g style="--d:${i*.35}s"><rect x="${4+i*14}" y="26" width="12" height="28" rx="2"/><text x="${10+i*14}" y="45" text-anchor="middle">${b}</text></g>`).join('')+'</g>',
 5:'<rect x="8" y="42" width="34" height="24" rx="3"/><text x="25" y="59" text-anchor="middle">p</text><rect x="78" y="42" width="34" height="24" rx="3"/><text x="95" y="59" text-anchor="middle">x</text><path class="dash" d="M25 40C30 8 90 8 95 38"/><path d="M89 31L95 39L102 32"/>',
 6:'<path d="M4 44L34 14V44L64 14V44L94 14V44L116 22"/><path class="dash" d="M4 70V56H22V70H34V56H52V70H64V56H82V70H94V56H112V70H116"/>',

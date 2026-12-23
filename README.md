@@ -1,6 +1,6 @@
 # EE 497 Final Çalışma Sitesi
 
-EE 497 finaline sıfırdan hazırlanmak için etkileşimli, Türkçe bir çalışma sitesi. Notları hiç okumamış biri de baştan başlayabilir.
+EE 497 finaline sıfırdan hazırlanmak için etkileşimli, Türkçe bir çalışma sitesi. ECU, pin, bit gibi kelimeleri hiç duymamış biri de baştan başlayabilir: her terim ilk geçtiği yerde açıklanır.
 
 ### [Siteyi aç: kaankilic33.github.io/ee497-final](https://kaankilic33.github.io/ee497-final/)
 
@@ -10,7 +10,7 @@ EE 497 finaline sıfırdan hazırlanmak için etkileşimli, Türkçe bir çalı�
 
 ## Nereden başlamalı?
 
-- **Konuları hiç bilmiyorsan:** [Ders 4: C'ye giriş](https://kaankilic33.github.io/ee497-final/#/ders/4) ile başla ve sırayla git.
+- **Konuları hiç bilmiyorsan:** [Ders 0: Sıfırdan başla](https://kaankilic33.github.io/ee497-final/#/ders/0) ile başla ve sırayla git.
 - **Vaktin azsa:** önce [Soru nereden gelir?](https://kaankilic33.github.io/ee497-final/#/tahmin) sayfasına bak, sonra oradaki sorulara geç.
 - **Çalıştıysan:** [deneme sınavı](https://kaankilic33.github.io/ee497-final/#/deneme) çöz.
 - **Sınavda yanında bir özet olsun istersen:** [Açık kitap](https://kaankilic33.github.io/ee497-final/#/kitap) sayfasını kullan.
@@ -19,20 +19,23 @@ EE 497 finaline sıfırdan hazırlanmak için etkileşimli, Türkçe bir çalı�
 
 | Bölüm | İçerik |
 |---|---|
-| **Dersler** | Ders 4–12 ve 14. Boşluklar dolu ve sebebiyle gelir, alt konulardan sonra küçük etkinlikler var. Ders sonlarında kolaydan zora toplam 208 alıştırma |
+| **Dersler** | Hazırlık için Ders 0, sonra Ders 4–12 ve 14. Kart kart ilerler: önce kelimeler, sonra sıfırdan anlatım, sonra ders notundaki hâli ve “Yani?” kutusu. Ders sonlarında kolaydan zora toplam 216 alıştırma |
 | **Projeler** | Derste paylaşılan MPLAB projelerinden 14 laboratuvar: kodu adım adım çalıştırıp ne olduğunu görürsün |
-| **Sorular** | 49 hikâyeli sınav sorusu, Türkçe ya da İngilizce. C yazma sorularında her satırın sebebini anlatan adım adım yardım |
+| **Sorular** | 49 hikâyeli sınav sorusu, Türkçe ya da İngilizce. **Yardım al** düğmesi C yazarken kodu birlikte kurdurur: önce ne yapılacağını, sonra C'deki kalıbını, en son satırı gösterir ve yazdığını takip eder |
 | **Deneme** | 100 puanlık, süreli beş deneme sınavı |
-| **Açık kitap** | “Belirti → sebep → çözüm” tablosu, C kalıpları, sözlük, slayt ve proje uyuşmazlıkları |
+| **Açık kitap** | “Belirti → sebep → çözüm” tablosu, C kalıpları, 152 terimlik sade sözlük, slayt ve proje uyuşmazlıkları |
 
-| Konu anlatımı | Sınav sorusu ve yardım |
+Her cevaptan sonra, doğru da olsa yanlış da olsa, doğru cevabın sebebi açıklanır. Metinde altı noktalı kelimelere dokununca anlamı açılır.
+
+| Konu anlatımı | C yazarken yardım |
 |---|---|
-| ![Pointer dersi](assets/readme/ders.webp) | ![Hikâyeli sınav sorusu](assets/readme/soru.webp) |
+| ![Kart kart ders ekranı](assets/readme/ders.webp) | ![C yazma sorusunda adım adım yardım](assets/readme/soru.webp) |
 
 ## Konular
 
 | Ders | Konu | Kod sorusu |
 |---|---|---|
+| 0 | Sıfırdan başla: ECU, sinyal, sayı sistemleri, çip, ilk kod | Hazırlık |
 | 4 | C'ye giriş | Çıkabilir |
 | 5 | Diziler, pointer'lar, struct ve union | Çıkabilir |
 | 6 | GPIO, ADC, timer, interrupt, watchdog | Çıkabilir |
@@ -69,8 +72,12 @@ index.html
 css/style.css
 js/engine.js        alıştırma motoru
 js/blocks.js        ders blokları ve puanlama
+js/coach.js         C yazma yardımı ve kod okuyucu
+js/glossary.js      terim sözlüğü
 js/widgets-*.js     etkileşimli modeller
-js/l4.js … l14.js   ders içerikleri
+js/l0.js … l14.js   ders içerikleri
+js/zero-*.js        sıfırdan anlatım kartları
+js/explain-*.js     cevap açıklamaları
 js/p*.js            alıştırmalar ve soru tahmini
 js/lab.js           proje laboratuvarları
 js/exam*.js         sınav soruları ve denemeler
