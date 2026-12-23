@@ -1,10 +1,12 @@
 # EE 497 Final Çalışma Sitesi
 
-EE 497 finaline sıfırdan hazırlanmak için etkileşimli, Türkçe bir çalışma sitesi. ECU, pin, bit gibi kelimeleri hiç duymamış biri de baştan başlayabilir: her terim ilk geçtiği yerde açıklanır.
+EE 497 finaline sıfırdan hazırlanmak için etkileşimli, Türkçe ve İngilizce bir çalışma sitesi. ECU, pin, bit gibi kelimeleri hiç duymamış biri de baştan başlayabilir: her terim ilk geçtiği yerde açıklanır.
 
 ### [Siteyi aç: kaankilic33.github.io/ee497-final](https://kaankilic33.github.io/ee497-final/)
 
-Üyelik ya da kurulum yok. Telefonda, tablette ve bilgisayarda çalışır.
+Üyelik ya da kurulum yok. Telefonda, tablette ve bilgisayarda çalışır. Dil, sağ üstteki **TR / EN** düğmesinden değişir; ilerlemen iki dilde ortaktır.
+
+**In English:** the whole site is also available in English. [Open the English version](https://kaankilic33.github.io/ee497-final/?lang=en) or use the **TR / EN** switch at the top.
 
 ![Ana sayfa](assets/readme/anasayfa.webp)
 
@@ -65,7 +67,7 @@ Hata bulursan [Issues](https://github.com/kaankilic33/ee497-final/issues) bölü
 <details>
 <summary>Dosya yapısı</summary>
 
-Düz HTML, CSS ve JavaScript; derleme adımı ya da bağımlılık yok.
+Düz HTML, CSS ve JavaScript; siteyi açmak için derleme adımı ya da bağımlılık yok. Türkçe bir metin değişirse çevirisi `tools/en.json` dosyasına eklenir ve `python tools/build.py` çalıştırılır.
 
 ```
 index.html
@@ -83,6 +85,8 @@ js/lab.js           proje laboratuvarları
 js/exam*.js         sınav soruları ve denemeler
 js/book.js          açık kitap verisi
 js/app.js           sayfalar ve yönlendirme
+js/en/              İngilizce sürüm (tools/build.py üretir, elle düzenlenmez)
+tools/              çeviri belleği (en.json) ve üretici betik
 assets/slides/      ders notlarından kırpılmış görseller
 ```
 

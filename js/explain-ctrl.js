@@ -31,7 +31,7 @@ I terimi olsaydı bu 6’yı biriktirir, u’yu 3’ün üstüne çıkarır ve b
 
 T(3) = 35,95 + 11,0325 − 3 = **43,98**. Hedef 45’e çok yaklaştık.`,k:'I’da bütün hataları topla, D’de yalnızca son ikisinin farkını al.',bw:['Hedef 45’ten şu anki değeri çıkar.','Kp × e.','Ki × (bütün hatalar): 40 + 23 + 9,05 = 72,05.','Hata azaldı, fark eksi: 9,05 − 23 = −13,95.','P + I + D.','Eski tork + u − 3.']},
 '10.10':{d:`Kp büyükse sistem “panik” yapar. 2 birim eksik görünce 10 birimlik gaz verir, hedefi geçer. Bu kez fazla görür, sert fren yapar, altına düşer. Bir aşağı bir yukarı gider: buna **salınım** denir.`,w:{1:'Tersine, tepki hızlanır.',2:'Kp artınca kalıcı hata genelde biraz küçülür, artmaz.',3:'P gürültüyü de büyütür, azaltmaz.'},k:'Kp fazla → sallanır.'},
-'10.11':{d:`Gürültü, ölçümün 50, 51, 49, 50 diye titremesi. **D** iki ölçüm arasındaki farkı Δt’ye böler. Δt çok küçük (örneğin 0,001) olduğundan 1’lik titreme 1000 olur! Çıkış deli gibi oynar. Kd’yi küçültmek bunu hafifletir.`,w:{0:'P gürültüyü olduğu gibi geçirir ama büyütmez.',1:'I toplam alır; artılar eksiler birbirini götürür. Gürültüye en dayanıklı odur.',3:'Hepsini sıfırlarsan kontrol kalmaz.'},k:'Gürültü + D = titreme.'},
+'10.11':{d:`Gürültü, ölçümün 50, 51, 49, 50 diye titremesi. **D** iki ölçüm arasındaki farkı Δt’ye böler. Δt çok küçük (örneğin 0,001) olduğundan 1’lik titreme 1000 olur! Çıkış deli gibi oynar. Kd’yi küçültmek bunu hafifletir.`,w:{0:'P gürültüyü yalnızca Kp ile çarpıp geçirir. Ani titremeyi asıl büyüten D’dir.',1:'I toplam alır; artılar eksiler birbirini götürür. Gürültüye en dayanıklı odur.',3:'Hepsini sıfırlarsan kontrol kalmaz.'},k:'Gürültü + D = titreme.'},
 '10.12':{d:`Motor dönerken aynı zamanda küçük bir jeneratördür ve onu besleyen gerilime **karşı** bir gerilim üretir: **back-EMF**. Ne kadar hızlı dönerse karşı koyma o kadar büyük.
 
 Örnek: 12 V verdin, karşı koyma 2 V ise akıma 10 V kalır. Hızlandı, karşı koyma 9 V oldu: akıma yalnızca 3 V kalır. Akım düştü, tork da düştü.`,w:{1:'Telin direnci hızla küçülmez.',2:'Burada PID yok, motorun fiziği var.',3:'Atalet, cismin ağırlığıyla ilgilidir; hızla değişmez.'},k:'Hız ↑ → back-EMF ↑ → akım ↓ → tork ↓.'},
@@ -130,5 +130,5 @@ Kablo koparsa akım yolu yok; pin yalnızca Rs üzerinden 5 V’u görür: **5 V
 });
 EE.explain({
 '14.12':{d:'Banka gibi: kapıdan gir, danışma dinlesin, içerideki memura sorsun, cevabı sana versin.',m:['Tester kabloyu takar, istek CAN’dan gelir.','Danışma (DCM): istek geçerli mi?','DCM bilgiyi kendisi bilmez, bilene sorar.','Bilgiyi tutan parça cevap verir.','DCM cevabı kurallı biçime sokup yollar.'],k:'Dışarıyla konuşan hep DCM.'},
-'14.13':{d:'Kısaltmanın ortasındaki kelimeyi hatırla: DE**M** Event, D**C**M Communication, F**I**M Inhibition.',m:['Dışarıyla konuşan: Communication.','Olayı arızaya çeviren: Event.','Elektrik gidince silinmeyen bellek.','İşlevi yasaklayan: Inhibition.']}
+'14.13':{d:'Kısaltmanın ortasındaki kelimeyi hatırla: D**E**M Event, D**C**M Communication, F**I**M Inhibition.',m:['Dışarıyla konuşan: Communication.','Olayı arızaya çeviren: Event.','Elektrik gidince silinmeyen bellek.','İşlevi yasaklayan: Inhibition.']}
 });

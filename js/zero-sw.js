@@ -54,7 +54,7 @@ o:['Saat teli yok; iki taraf aynı baud rate’e ayarlanır.','Boş = 1, start =
 Araçta motor, bobinler, bujiler sürekli elektrik gürültüsü yapar. İki tel birbirine sarılı olduğu için gürültü ikisine de **aynı** miktarda biner. Farkı alınca gürültü kaybolur.
 
 İki arkadaş aynı trende gidiyor; tren sallansa da aralarındaki mesafe değişmez.`],
-y:{3:'Programın “hızı yolla” der. **Controller** bunu mektup hâline getirir: adres yazar, mühür basar. **Transceiver** mektubu kablodaki gerilime çevirir. Hattın iki ucundaki **120 Ω** dirençler, sinyalin duvara çarpıp geri dönmesini engeller.',9:'“Uyku” burada gerçek: park hâlindeki arabada ECU’lar pili bitirmemek için kapanır. Biri mesaj atınca eski CAN’de **herkes** uyanır. Partial networking’de yalnızca adı söylenen uyanır.',11:'Solda ECU’lar **işine** göre gruplanmış: motorla ilgililer bir hatta, konforla ilgililer başka hatta. Sağda **yerine** göre: sol öndekiler bir merkeze. İkincisi kabloyu kısaltır.'},
+y:{3:'Programın “hızı yolla” der. **Controller** bunu mektup hâline getirir: kimlik (ID) yazar, mühür (CRC) basar. **Transceiver** mektubu kablodaki gerilime çevirir. Hattın iki ucundaki **120 Ω** dirençler, sinyalin duvara çarpıp geri dönmesini engeller.',9:'“Uyku” burada gerçek: park hâlindeki arabada ECU’lar pili bitirmemek için kapanır. Biri mesaj atınca eski CAN’de **herkes** uyanır. Partial networking’de yalnızca adı söylenen uyanır.',11:'Solda ECU’lar **işine** göre gruplanmış: motorla ilgililer bir hatta, konforla ilgililer başka hatta. Sağda **yerine** göre: sol öndekiler bir merkeze. İkincisi kabloyu kısaltır.'},
 o:['CAN: iki tel, herkes duyar, 1 Mbit/s, 8 bayt (FD: 64).','Controller çerçeveyi kurar, transceiver gerilime çevirir.','İki uçta 120 Ω. Biri koparsa ölçülen 60 değil 120 olur.','Partial networking yalnızca gerekeni uyandırır, akü bitmez.']},
 '7.hat':{w:['dominant','recessive','arbitration','CAN FD'],a:[
 `İki kişi aynı anda konuşursa sözler karışır. CAN’de iki ECU aynı anda başlarsa ne olur?
@@ -67,7 +67,7 @@ Bu yüzden 0’a **dominant** (baskın), 1’e **recessive** (çekingen) denir.`
 Bir an gelir: A “0” der (ipi çeker), B “1” der (bırakır). İp aşağıdadır. B ipe bakar: “Ben 1 dedim ama 0 görüyorum. Demek ki **daha önemli biri** konuşuyor.” ve susar. A hiçbir şey fark etmeden devam eder.
 
 Kimsenin mesajı bozulmadı, zaman kaybolmadı. Buna **arbitration** denir.`,
-{mini:'ID’si 0x050 olan mesajla 0x300 olan mesaj aynı anda başladı. Kim kazanır?',o:[['0x300, çünkü büyük','Büyük sayının başında daha çok 1 değil daha çok… tersini düşün: küçük sayıda 0’lar önce gelir.'],['0x050, çünkü küçük','Küçük sayının baştaki bitleri 0’dır. 0 baskındır.'],['İkisi de bozulur','Bozulsaydı CAN bu kadar sevilmezdi.']],a:1}],
+{mini:'ID’si 0x050 olan mesajla 0x300 olan mesaj aynı anda başladı. Kim kazanır?',o:[['0x300, çünkü büyük','Büyük sayının ikilik yazımında 1’ler daha önde başlar. Oysa yarışı 0 kazanır: küçük sayıda baştaki 0’lar daha çoktur.'],['0x050, çünkü küçük','Küçük sayının baştaki bitleri 0’dır. 0 baskındır.'],['İkisi de bozulur','Bozulsaydı CAN bu kadar sevilmezdi.']],a:1}],
 y:{4:'Aynı kelimeyi harf harf söyleyen iki kişi. İlk farklı harfte biri susuyor. Sınavda ID’leri ikilik yazıp **alt alta** koy, soldan ilk farkı bul, orada 0 yazan kazanır.',7:'Çerçeve bir zarf gibi: başta kimlik numarası (öncelik), sonra kaç bayt taşıdığı, sonra veri, sonra mühür (CRC), en sonda “aldım” kutucuğu.'},
 o:['0 = dominant = kazanır. **Küçük ID = yüksek öncelik.**','Kaybeden susar, mesaj bozulmaz, sonra tekrar dener.','ID göndereni değil **mesajı** anlatır; dinleyen filtresiyle seçer.','CAN FD: kimlik kısmı yavaş, veri kısmı hızlı.']},
 '7.crc':{w:['CRC','bit','ECC'],a:[
@@ -140,8 +140,8 @@ o:['**SWC** = tek işi olan yazılım parçası. **ECU** = parçaların çalış
 '8.katman':{w:['ASW','RTE','BSW','MCAL','ECU Abstraction'],a:[
 `“Motor suyu kaç derece?” sorusunun cevabı aşağıdan yukarı çıkar. Her kat bir şey ekler:
 
-1. **MCAL:** “5 numaralı ADC kanalında 612 okudum.” Çipi tanır, ne ölçtüğünü bilmez.
-2. **ECU Abstraction:** “5 numaralı kanal su sıcaklığıdır; 612 demek 85 °C.” Kartı tanır.
+1. **MCAL:** “5 numaralı ADC kanalında 696 okudum.” Çipi tanır, ne ölçtüğünü bilmez.
+2. **ECU Abstraction:** “5 numaralı kanal su sıcaklığıdır; 696 demek 85 °C.” Kartı tanır.
 3. **RTE:** “Su sıcaklığı 85.” Bilgiyi yukarı taşır.
 4. **ASW:** “85 fazla, fanı aç.” Karar verir. Çip, kanal, volt nedir bilmez.`,
 `Bir şey değişince kim etkilenir?

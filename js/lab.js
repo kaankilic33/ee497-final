@@ -19,7 +19,7 @@ const run=(b,id)=>{
 EE.block=(b,id)=>b.run?run(b,id):old(b,id);
 
 EE.labs=[
-{id:'pointer',l:5,w:'w5',t:'Pointer nereyi gösteriyor?',h:'Dört atama var. x neden hiç değişmedi?',f:'PIC18F / 6_Pointers ve 6_Pointer_Array',b:[
+{id:'pointer',l:5,w:'w5',t:'Pointer nereyi gösteriyor?',h:'Pointer iki kez yazdı. x neden hiç değişmedi?',f:'PIC18F / 6_Pointers ve 6_Pointer_Array',b:[
 `Hocanın en kısa projesi. Program ekrana bir şey yazmaz; değişkenleri **Watches** penceresinden izlersin. Aşağıda aynısını yapıyoruz: **Step Over** de, değerlere bak.`,
 {run:'6_Pointers',code:`int x;
 int y;

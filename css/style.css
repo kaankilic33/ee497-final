@@ -39,6 +39,7 @@ button{cursor:pointer}
 .nav{display:flex;gap:2px}
 .nav a{padding:10px 14px;border-radius:8px;font-weight:600;font-size:16px;min-height:44px;display:flex;align-items:center}
 .nav a:hover{background:var(--pcb2)} .nav a[aria-current=page]{background:var(--onpcb);color:var(--pcb)}
+.lng{display:flex;border:1px solid var(--onpcb2);border-radius:8px;overflow:hidden;height:40px;flex:none}.lng button{background:none;border:0;color:inherit;font:700 14px var(--head);min-width:38px;padding:0 8px;cursor:pointer}.lng button[aria-pressed=true]{background:var(--onpcb);color:var(--pcb)}.lng button:focus-visible{outline-offset:-3px}
 .tbtn{background:none;border:1px solid var(--onpcb2);border-radius:8px;min-width:44px;height:40px;color:inherit;font-size:14px;padding:0 10px}
 main{padding:0 max(20px,calc((100% - 1200px)/2)) 90px;min-height:70vh}
 footer{max-width:1240px;margin:0 auto;padding:24px 20px 60px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
@@ -438,3 +439,5 @@ main{overflow-x:clip}
 .res:has(>.tell)>p:first-child{margin:0 -18px 14px;padding:12px 18px;background:var(--sunk)}.res.g:has(>.tell)>p:first-child{background:var(--okbg)}.res.x:has(>.tell)>p:first-child{background:var(--badbg)}
 .tell details{margin-top:14px}.tell summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650}
 .tell{font-size:17px;line-height:1.6}
+@media(max-width:440px){.top .logo{white-space:nowrap;font-size:16.5px}.top .xp{padding:0 4px}.top .xp i{display:none}.top .lng button{min-width:36px;padding:0 6px}}
+@media(min-width:800px) and (max-width:1000px){.nav a{white-space:nowrap;padding:10px 9px;font-size:15px}.logo{white-space:nowrap}.top .xp i{display:none}}

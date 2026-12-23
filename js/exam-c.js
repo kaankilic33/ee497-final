@@ -139,7 +139,7 @@ st:'Atölye lambası potansiyometreyle kısılıyor. 10 bit ADC 0–1023 veriyor
     d = 100;
   }
   return (uint8_t)d;
-}`,walk:[['Sorun nerede?','Çarpım **ara sonuç** olarak bir yere sığmalı. 102300, 16 bitlik bardağa sığmıyor ve taşıyor.'],['Daha büyük bardak','[[(uint32_t)adc]] sayıyı 32 bitlik bardağa koyar. Çarpmadan **önce** yapılmalı; taştıktan sonra bardak büyütmek işe yaramaz.','((uint32_t)adc * 100)'],['Bölme en sonda','Önce bölersen (adc / 1023) hep 0 çıkar, çünkü tam sayı bölmesi virgülü atar.','uint32_t d = ((uint32_t)adc * 100) / 1023;'],['Emniyet kemeri','','if (d > 100) d = 100;'],['Sonuç','0–100 arası, 8 bite rahat sığar.','return (uint8_t)d;']],ref:'L4 s.10–16; proje: duty cycle'},
+}`,walk:[['Sorun nerede?','Çarpım **ara sonuç** olarak bir yere sığmalı. 102300, 16 bitlik bardağa sığmıyor ve taşıyor.'],['Daha büyük bardak','[[(uint32_t)adc]] sayıyı 32 bitlik bardağa koyar. Çarpmadan **önce** yapılmalı; taştıktan sonra bardak büyütmek işe yaramaz.','((uint32_t)adc * 100)'],['Bölme en sonda','Önce bölersen (adc / 1023) neredeyse hep 0 çıkar (yalnızca adc = 1023 iken 1), çünkü tam sayı bölmesi virgülü atar.','uint32_t d = ((uint32_t)adc * 100) / 1023;'],['Emniyet kemeri','','if (d > 100) d = 100;'],['Sonuç','0–100 arası, 8 bite rahat sığar.','return (uint8_t)d;']],ref:'L4 s.10–16; proje: duty cycle'},
 {t:'fill',pt:8,q:'Complete the software PWM that is called from a timer interrupt.',qt:'Timer interrupt’ından çağrılan yazılım PWM’ini tamamla.',code:`#define STEPS 100
 volatile uint8_t pwm_duty = 30;      // 30 %
 static uint8_t cnt = 0;
